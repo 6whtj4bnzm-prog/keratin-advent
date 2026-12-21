@@ -237,13 +237,48 @@ function openWindow(i) {
     completed.includes(i) ? "Завдання позначено виконаним." : "";
 }
 
-function completeTask() {
-  if (!completed.includes(current)) {
-    completed.push(current);
+async function completeTask() {
+  const params = new URLSearchParams(window.location.search);
+  const access = params.get("access");
+
+  if (!access) {
+    document.getElementById("status").textContent =
+      "Не вдалося підтвердити доступ 🩵";
+    return;
   }
 
-  document.getElementById("status").textContent =
-    "Дякуємо! Очікуй на перевірку 🩵";
+  try {
+    const response = await fetch(
+      "https://keratin-by-a-bot.6whtj4bnzm.workers.dev/task-completed",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          access: access,
+          task: current + 1
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok || !result.ok) {
+      throw new Error("Не вдалося надіслати завдання");
+    }
+
+    if (!completed.includes(current)) {
+      completed.push(current);
+    }
+
+    document.getElementById("status").textContent =
+      "Дякуємо! Завдання надіслано 🩵";
+
+  } catch (error) {
+    document.getElementById("status").textContent =
+      "Не вдалося надіслати завдання. Спробуй ще раз 🩵";
+  }
 }
 
 function closeDetail() {
