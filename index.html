@@ -189,18 +189,42 @@ const gifts = [
 ]
 ];
 
+
 let current = 0;
 let completed = [];
 
 const grid = document.getElementById("grid");
 
+const startDate = new Date(2026, 11, 23);
+
+function getAvailableWindows() {
+  const today = new Date();
+  today.setHours(0, 0, 0, 0);
+
+  const start = new Date(startDate);
+  start.setHours(0, 0, 0, 0);
+
+  const daysPassed = Math.floor((today - start) / 86400000) + 1;
+
+  return Math.max(0, Math.min(9, daysPassed));
+}
+
 gifts.forEach((gift, i) => {
   const button = document.createElement("button");
   button.className = "window";
   button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
-  button.onclick = () => openWindow(i);
+
+  if (i >= getAvailableWindows()) {
+    button.disabled = true;
+    button.style.opacity = "0.45";
+    button.innerHTML = "🔒<small>Відкриється пізніше</small>";
+  } else {
+    button.onclick = () => openWindow(i);
+  }
+
   grid.appendChild(button);
 });
+
 
 function openWindow(i) {
   current = i;
