@@ -1,0 +1,233 @@
+
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>keratin_by.a — Advent Calendar</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #b8e8df;
+  color: #172b28;
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.container {
+  max-width: 430px;
+  margin: auto;
+}
+
+.brand {
+  font-size: 17px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  margin: 20px 0 35px;
+}
+
+h1 {
+  font-size: 29px;
+  font-weight: 500;
+  letter-spacing: 1px;
+  margin-bottom: 12px;
+}
+
+.subtitle {
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+  margin: 30px 0;
+}
+
+.window {
+  min-height: 105px;
+  border: 1px solid #172b28;
+  border-radius: 14px;
+  background: #e4f7f2;
+  color: #172b28;
+  font-size: 30px;
+  cursor: pointer;
+  box-shadow: 0 4px 10px #659b9080;
+}
+
+.window small {
+  display: block;
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.window:disabled {
+  opacity: .45;
+  cursor: default;
+}
+
+#detail {
+  display: none;
+  background: #f4fffc;
+  padding: 22px;
+  border-radius: 16px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+.action {
+  background: #172b28;
+  color: white;
+  border: 0;
+  border-radius: 25px;
+  padding: 13px 22px;
+  margin: 8px;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.footer {
+  font-size: 12px;
+  letter-spacing: 2px;
+  margin-top: 35px;
+}
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<p class="brand">keratin_by.a</p>
+
+<h1>9 днів маленьких див</h1>
+
+<p class="subtitle">
+Трохи краси, багато турботи<br>
+та приємних сюрпризів для тебе 🩵
+</p>
+
+<div class="grid" id="grid"></div>
+
+<div id="detail">
+<h2 id="day"></h2>
+<h3 id="gift"></h3>
+<p id="wish"></p>
+<p id="task"></p>
+
+<button class="action" onclick="completeTask()">
+Я виконала завдання
+</button>
+
+<button class="action" onclick="closeDetail()">
+Назад до календаря
+</button>
+
+<p id="status"></p>
+</div>
+
+<p class="subtitle">
+Відкривай своє віконечко щодня ✨
+</p>
+
+<p class="footer">KERATIN BY A</p>
+
+</div>
+
+<script>
+const gifts = [
+[
+"Маленька радість для твого волосся 🎀",
+"Нехай у твоєму житті завжди буде місце для маленьких радощів, приємних несподіванок і любові до себе. Починай із себе!",
+"Переконайся, що ти підписана на Instagram KERATIN BY A, та постав лайки під будь-якими трьома публікаціями на нашій сторінці."
+],
+[
+"Час потішити своє волосся 🧴",
+"Бажаємо, щоб кожен твій день був таким же прекрасним, як твоє волосся після улюбленого догляду!",
+"Переглянь актуальні Stories KERATIN BY A."
+],
+[
+"Твій beauty-бонус 💌",
+"Нехай новий рік принесе тобі більше можливостей, приємних змін і приводів здійснювати свої бажання!",
+"Запроси одну подругу підписатися на Instagram KERATIN BY A."
+],
+[
+"Трохи ніжності для волосся 🩵",
+"Не забувай балувати себе, знаходити час на відпочинок і дарувати собі турботу. Ти цього варта!",
+"Напиши відгук про свою процедуру."
+],
+[
+"День інтенсивного догляду ✨",
+"Бажаємо тобі сяяти зсередини й зовні, відчувати себе впевненою та закохуватися у своє відображення!",
+"Поділися фото волосся після процедури в Stories та познач KERATIN BY A."
+],
+[
+"Ще один привід для краси 💎",
+"Нехай у новому році здійснюється більше бажань, ніж ти встигнеш загадати!",
+"Розкажи, що тобі найбільше сподобалося після процедури."
+],
+[
+"Трохи солодкого настрою 🍫",
+"Бажаємо тобі солодких моментів, щирих усмішок і приємних несподіванок!",
+"Поділися календарем із подругою."
+],
+[
+"Краса, яку зручно брати із собою 👝",
+"Нехай у твоєму житті завжди буде місце для краси, натхнення, подорожей і маленьких жіночих секретів!",
+"Розкажи, без якого засобу для волосся ти не уявляєш свій догляд."
+],
+[
+"Ти сьогодні щасливиця! 🎁",
+"Дякуємо, що була з keratin_by.a! Ти береш участь у розіграші великого набору для догляду за волоссям. Результати — 03.01.2027!",
+"Переконайся, що всі попередні завдання виконані."
+]
+];
+
+let current = 0;
+let completed = [];
+
+const grid = document.getElementById("grid");
+
+gifts.forEach((gift, i) => {
+  const button = document.createElement("button");
+  button.className = "window";
+  button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
+  button.onclick = () => openWindow(i);
+  grid.appendChild(button);
+});
+
+function openWindow(i) {
+  current = i;
+
+  document.getElementById("detail").style.display = "block";
+  document.getElementById("day").textContent = "Віконечко " + (i + 1);
+  document.getElementById("gift").textContent = gifts[i][0];
+  document.getElementById("wish").textContent = gifts[i][1];
+  document.getElementById("task").textContent = "Твоє завдання: " + gifts[i][2];
+
+  document.getElementById("status").textContent =
+    completed.includes(i) ? "Завдання позначено виконаним." : "";
+}
+
+function completeTask() {
+  if (!completed.includes(current)) {
+    completed.push(current);
+  }
+
+  document.getElementById("status").textContent =
+    "Дякуємо! Очікуй на перевірку 🩵";
+}
+
+function closeDetail() {
+  document.getElementById("detail").style.display = "none";
+}
+</script>
+
+</body>
+</html>
