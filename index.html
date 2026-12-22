@@ -207,21 +207,37 @@ function getAvailableWindows() {
   return Math.max(0, Math.min(9, daysPassed));
 }
 
+
+const images = [
+  "01_accessories.jpg",
+  "02_shampoo.jpg",
+  "03_certificate_200.jpg",
+  "04_balm.jpg",
+  "05_mask.jpg",
+  "06_certificate_300.jpg",
+  "07_candy.jpg",
+  "08_accessories.jpg",
+  "09_gift_box.jpg"
+];
+
 gifts.forEach((gift, i) => {
   const button = document.createElement("button");
   button.className = "window";
-  button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
+
+  button.innerHTML =
+    '<img src="' + images[i] + '" style="width:75px;height:75px;object-fit:contain;display:block;margin:0 auto 6px;">' +
+    '<small>Віконечко ' + (i + 1) + '</small>';
 
   if (i >= getAvailableWindows()) {
     button.disabled = true;
     button.style.opacity = "0.45";
-    button.innerHTML = "🔒<small>Відкриється пізніше</small>";
   } else {
     button.onclick = () => openWindow(i);
   }
 
   grid.appendChild(button);
 });
+
 
 
 function openWindow(i) {
