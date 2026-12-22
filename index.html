@@ -1,4 +1,5 @@
 
+
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -57,7 +58,7 @@ h1 {
   border-radius: 14px;
   background: #e4f7f2;
   color: #172b28;
-  font-size: 30px;
+  font-size: 27px;
   cursor: pointer;
   box-shadow: 0 4px 10px #659b9080;
 }
@@ -80,6 +81,14 @@ h1 {
   border-radius: 16px;
   line-height: 1.6;
   margin-top: 20px;
+}
+
+#giftImage {
+  width: 180px;
+  height: 180px;
+  object-fit: contain;
+  display: block;
+  margin: 15px auto;
 }
 
 .action {
@@ -117,6 +126,7 @@ h1 {
 
 <div id="detail">
 <h2 id="day"></h2>
+<img id="giftImage" alt="Подарунок">
 <h3 id="gift"></h3>
 <p id="wish"></p>
 <p id="task"></p>
@@ -188,6 +198,19 @@ const gifts = [
 "Перевірка виконання попередніх завдань."
 ]
 ];
+
+const images = [
+"01_accessories.jpg",
+"02_shampoo.jpg",
+"03_certificate_200.jpg",
+"04_balm.jpg",
+"05_mask.jpg",
+"06_certificate_300.jpg",
+"07_candy.jpg",
+"08_accessories.jpg",
+"09_gift_box.jpg"
+];
+
 let current = 0;
 let completed = [];
 
@@ -207,30 +230,14 @@ function getAvailableWindows() {
   return Math.max(0, Math.min(9, daysPassed));
 }
 
-
-const images = [
-  "01_accessories.jpg",
-  "02_shampoo.jpg",
-  "03_certificate_200.jpg",
-  "04_balm.jpg",
-  "05_mask.jpg",
-  "06_certificate_300.jpg",
-  "07_candy.jpg",
-  "08_accessories.jpg",
-  "09_gift_box.jpg"
-];
-
 gifts.forEach((gift, i) => {
   const button = document.createElement("button");
   button.className = "window";
-
-  button.innerHTML =
-    '<img src="' + images[i] + '" style="width:75px;height:75px;object-fit:contain;display:block;margin:0 auto 6px;">' +
-    '<small>Віконечко ' + (i + 1) + '</small>';
+  button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
 
   if (i >= getAvailableWindows()) {
     button.disabled = true;
-    button.style.opacity = "0.45";
+    button.innerHTML = "🔒<small>Відкриється пізніше</small>";
   } else {
     button.onclick = () => openWindow(i);
   }
@@ -238,13 +245,12 @@ gifts.forEach((gift, i) => {
   grid.appendChild(button);
 });
 
-
-
 function openWindow(i) {
   current = i;
 
   document.getElementById("detail").style.display = "block";
   document.getElementById("day").textContent = "Віконечко " + (i + 1);
+  document.getElementById("giftImage").src = images[i];
   document.getElementById("gift").textContent = gifts[i][0];
   document.getElementById("wish").textContent = gifts[i][1];
   document.getElementById("task").textContent = "Твоє завдання: " + gifts[i][2];
@@ -289,7 +295,7 @@ async function completeTask() {
     }
 
     document.getElementById("status").textContent =
-      "Дякуємо! Завдання надіслано 🩵";
+      "Дякуємо! Очікуй на перевірку 🩵";
 
   } catch (error) {
     document.getElementById("status").textContent =
@@ -301,6 +307,5 @@ function closeDetail() {
   document.getElementById("detail").style.display = "none";
 }
 </script>
-
 </body>
 </html>
