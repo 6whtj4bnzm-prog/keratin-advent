@@ -1,4 +1,5 @@
 
+<!
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -141,9 +142,20 @@ h1 {
 <p id="wish"></p>
 <p id="task"></p>
 
-<button class="action" onclick="completeTask()">
+<button class="action" id="completeButton" onclick="completeTask()">
 Я виконала завдання
 </button>
+
+<a
+  id="directButton"
+  class="instagram-link"
+  href="https://ig.me/m/keratin_by.a"
+  target="_blank"
+  rel="noopener noreferrer"
+  style="display:none;"
+>
+  Написати за подарунком
+</a>
 
 <button class="action" onclick="closeDetail()">
 Назад до календаря
@@ -204,7 +216,7 @@ const gifts = [
 ],
 [
 "Твій beauty-подарунок 🎉",
-"Вітаю! Ти пройшла наш святковий адвент і зібрала набір мініатюр для догляду за волоссям від KERATIN BY A! 🩵 Щоб отримати подарунок, напиши мені в Direct @keratin_by.a — і ми узгодимо зручний час для його отримання. Дякую, що була частиною нашого адвенту! 🤍",
+"Вітаю! Ти пройшла наш святковий адвент і зібрала набір мініатюр для догляду за волоссям! 🩵 Щоб отримати подарунок, напиши мені в Direct — і ми узгодимо зручний час для його отримання. Дякую, що була частиною нашого адвенту! 🤍",
 "Перевірка виконання попередніх завдань."
 ]
 ];
@@ -268,21 +280,33 @@ function openWindow(i) {
   document.getElementById("wish").textContent = gifts[i][1];
 
   const taskElement = document.getElementById("task");
+  const completeButton = document.getElementById("completeButton");
+  const directButton = document.getElementById("directButton");
 
-  if (i === 3) {
-    taskElement.textContent = "Твоє завдання: " + gifts[i][2];
+  if (i === 8) {
+    taskElement.textContent =
+      "Ти пройшла всі 9 віконець! 🩵 Напиши мені в Direct таке повідомлення: «Привіт! Я завершила адвент і хочу отримати свій подарунок 🎁»";
 
-    const link = document.createElement("a");
-    link.href = INSTAGRAM_POST_URL;
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.className = "instagram-link";
-    link.textContent = "Відкрити допис в Instagram";
+    completeButton.style.display = "none";
+    directButton.style.display = "inline-block";
 
-    taskElement.appendChild(document.createElement("br"));
-    taskElement.appendChild(link);
   } else {
+    completeButton.style.display = "inline-block";
+    directButton.style.display = "none";
+
     taskElement.textContent = "Твоє завдання: " + gifts[i][2];
+
+    if (i === 3) {
+      const link = document.createElement("a");
+      link.href = INSTAGRAM_POST_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.className = "instagram-link";
+      link.textContent = "Відкрити допис в Instagram";
+
+      taskElement.appendChild(document.createElement("br"));
+      taskElement.appendChild(link);
+    }
   }
 
   document.getElementById("status").textContent =
@@ -339,3 +363,4 @@ function closeDetail() {
 </script>
 </body>
 </html>
+
