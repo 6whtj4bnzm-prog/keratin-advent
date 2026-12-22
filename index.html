@@ -1,5 +1,4 @@
 
-
 <!DOCTYPE html>
 <html lang="uk">
 <head>
@@ -102,6 +101,17 @@ h1 {
   cursor: pointer;
 }
 
+.instagram-link {
+  display: inline-block;
+  background: #172b28;
+  color: white;
+  text-decoration: none;
+  border-radius: 25px;
+  padding: 12px 20px;
+  margin: 8px 0;
+  font-size: 14px;
+}
+
 .footer {
   font-size: 12px;
   letter-spacing: 2px;
@@ -169,8 +179,8 @@ const gifts = [
 ],
 [
 "Мініверсія бальзаму 🤍",
-"Мені дуже важлива твоя думка! Буду рада почути твої враження та дізнатися, що тобі найбільше сподобалося.",
-"Напиши відгук про свою процедуру прямо в цьому боті. Поділися враженнями та розкажи, що тобі найбільше сподобалося."
+"Мені дуже важлива твоя думка! Буду рада почути твої враження.",
+"Перейди за посиланням на мій допис в Instagram і залиш під ним коментар із відгуком про свою процедуру. 🩵"
 ],
 [
 "Мініверсія маски ✨",
@@ -210,6 +220,9 @@ const images = [
 "08_accessories.jpg",
 "09_gift_box.jpg"
 ];
+
+const INSTAGRAM_POST_URL =
+"https://www.instagram.com/p/DhQoPRKoWPX/?jplx=am5nMzJyM2ZkaXR3";
 
 let current = 0;
 let completed = [];
@@ -253,7 +266,24 @@ function openWindow(i) {
   document.getElementById("giftImage").src = images[i];
   document.getElementById("gift").textContent = gifts[i][0];
   document.getElementById("wish").textContent = gifts[i][1];
-  document.getElementById("task").textContent = "Твоє завдання: " + gifts[i][2];
+
+  const taskElement = document.getElementById("task");
+
+  if (i === 3) {
+    taskElement.textContent = "Твоє завдання: " + gifts[i][2];
+
+    const link = document.createElement("a");
+    link.href = INSTAGRAM_POST_URL;
+    link.target = "_blank";
+    link.rel = "noopener noreferrer";
+    link.className = "instagram-link";
+    link.textContent = "Відкрити допис в Instagram";
+
+    taskElement.appendChild(document.createElement("br"));
+    taskElement.appendChild(link);
+  } else {
+    taskElement.textContent = "Твоє завдання: " + gifts[i][2];
+  }
 
   document.getElementById("status").textContent =
     completed.includes(i) ? "Завдання позначено виконаним." : "";
@@ -271,7 +301,7 @@ async function completeTask() {
 
   try {
     const response = await fetch(
-      "https://keratin-by-a-bot.6whtj4bnzm.workers.dev/task-completed",
+      "https://keratin-by-a-bot.6whtj4bnzm-prog.workers.dev/task-completed",
       {
         method: "POST",
         headers: {
