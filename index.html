@@ -51,16 +51,26 @@ h1 {
 }
 
 .grid {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
   margin: 20px 0 30px;
 }
 
-.window {
-  grid-column: span 1;
+.window-row {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
   width: 100%;
+}
+
+.window {
+  width: calc((100% - 30px) / 4);
+  flex: 0 0 calc((100% - 30px) / 4);
   aspect-ratio: 1 / 1;
+  min-width: 0;
   min-height: 0;
   padding: 5px 2px;
   border: 1px solid #172b28;
@@ -85,51 +95,6 @@ h1 {
 .window:disabled {
   opacity: .45;
   cursor: default;
-}
-
-.window:nth-child(1) {
-  grid-column: 1;
-  grid-row: 3;
-}
-
-.window:nth-child(2) {
-  grid-column: 2;
-  grid-row: 3;
-}
-
-.window:nth-child(3) {
-  grid-column: 3;
-  grid-row: 3;
-}
-
-.window:nth-child(4) {
-  grid-column: 4;
-  grid-row: 3;
-}
-
-.window:nth-child(5) {
-  grid-column: 2;
-  grid-row: 2;
-}
-
-.window:nth-child(6) {
-  grid-column: 3;
-  grid-row: 2;
-}
-
-.window:nth-child(7) {
-  grid-column: 4;
-  grid-row: 2;
-}
-
-.window:nth-child(8) {
-  grid-column: 2;
-  grid-row: 1;
-}
-
-.window:nth-child(9) {
-  grid-column: 3;
-  grid-row: 1;
 }
 
 #detail {
@@ -315,19 +280,33 @@ function getAvailableWindows() {
   return Math.max(0, Math.min(9, daysPassed));
 }
 
-gifts.forEach((gift, i) => {
-  const button = document.createElement("button");
-  button.className = "window";
-  button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
+/* Порядок рядків: зверху вниз */
+const rows = [
+  [7, 8],       // 8 і 9 — верхній ряд
+  [4, 5, 6],    // 5, 6 і 7 — середній ряд
+  [0, 1, 2, 3]  // 1, 2, 3 і 4 — нижній ряд
+];
 
-  if (i >= getAvailableWindows()) {
-    button.disabled = true;
-    button.innerHTML = "🔒<small>Відкриється пізніше</small>";
-  } else {
-    button.onclick = () => openWindow(i);
-  }
+rows.forEach((rowItems) => {
+  const row = document.createElement("div");
+  row.className = "window-row";
 
-  grid.appendChild(button);
+  rowItems.forEach((i) => {
+    const button = document.createElement("button");
+    button.className = "window";
+    button.innerHTML = "🎁<small>Віконечко " + (i + 1) + "</small>";
+
+    if (i >= getAvailableWindows()) {
+      button.disabled = true;
+      button.innerHTML = "🔒<small>Відкриється пізніше</small>";
+    } else {
+      button.onclick = () => openWindow(i);
+    }
+
+    row.appendChild(button);
+  });
+
+  grid.appendChild(row);
 });
 
 function openWindow(i) {
@@ -422,4 +401,3 @@ function closeDetail() {
 </script>
 </body>
 </html>
-
