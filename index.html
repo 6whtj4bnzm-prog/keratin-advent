@@ -175,17 +175,25 @@ document.documentElement.style.visibility = "hidden";
   }
 
   function showError(message) {
-    document.addEventListener("DOMContentLoaded", () => {
-      const box = document.getElementById("accessMessage");
-      if (box) {
-        box.textContent = message;
-        box.style.display = "block";
-      }
-      document.documentElement.style.visibility = "visible";
-    });
+  function revealPage() {
+    const box = document.getElementById("accessMessage");
+
+    if (box) {
+      box.textContent = message;
+      box.style.display = "block";
+    }
+
+    document.documentElement.style.visibility = "visible";
   }
 
-  if (!initData) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", revealPage, {
+      once: true
+    });
+  } else {
+    revealPage();
+  }
+} if (!initData) {
     showError(
       "Щоб відкрити свій календар, скористайся нижньою кнопкою Telegram 🩵"
     );
