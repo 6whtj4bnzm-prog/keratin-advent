@@ -375,9 +375,7 @@ async function completeTask() {
   const telegramApp = window.Telegram?.WebApp;
   const initData = telegramApp?.initData;
 
-  if (!initData) {
-    document.getElementById("status").textContent =
-      "Щоб надіслати завдання, відкрий календар через Telegram 🩵";
+    if (!initData) {
     return;
   }
 
