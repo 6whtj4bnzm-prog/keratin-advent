@@ -170,9 +170,7 @@ document.documentElement.style.visibility = "hidden";
   const webApp = window.Telegram?.WebApp;
   const initData = webApp?.initData;
   
-console.log("Telegram WebApp:", !!webApp);
-console.log("Telegram initData:", !!initData);
-  
+alert("WebApp: " + !!webApp + "\ninitData: " + !!initData);  
   if (webApp) {
     webApp.ready();
   }
